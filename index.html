@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحالة بناة الأهرام - تحدي التاريخ</title>
+<style>
+:root{--bg:#090d16;--panel:#111927;--panel2:#182338;--cyan:#38bdf8;--purple:#c084fc;--green:#4ade80;--gold:#facc15;--amber:#f59e0b;--text:#f8fafc;--muted:#94a3b8;--red:#f43f5e}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at 15% 10%,#1e293b 0,transparent 32%),radial-gradient(circle at 90% 80%,#312e81 0,transparent 30%),var(--bg);color:var(--text);min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 17px;font-weight:bold;transition:.18s}button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:focus-visible{outline:3px solid var(--gold)}
+.primary{background:linear-gradient(120deg,#eab308,#f59e0b);color:#0f172a}.secondary{background:#1e293b;color:white;border:1px solid #334155}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px max(4vw,16px);border-bottom:1px solid #334155;background:#0f172acc;position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}.brand{font-size:clamp(18px,3vw,25px);font-weight:900}.brand span{color:var(--gold)}.topstats{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#1e293b;border:1px solid #334155;border-radius:99px;padding:8px 12px;font-size:14px}.wrap{width:min(1050px,92vw);margin:28px auto 60px}.screen{display:none;animation:fade .3s ease}.screen.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}.panel{background:linear-gradient(145deg,#1e293bf2,#0f172af2);border:1px solid #334155;border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 18px 55px #0005}.eyebrow{color:var(--gold);letter-spacing:1px;font-weight:bold}.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.2;margin:12px 0}.hero p,.muted{color:var(--muted);line-height:1.9}.mascot{font-size:100px;text-align:center;filter:drop-shadow(0 0 25px #facc1566)}.mascotbox{background:radial-gradient(circle,#334155,#0f172a 65%);border-radius:24px;padding:28px}.progressbar{height:9px;background:#334155;border-radius:99px;overflow:hidden;margin:10px 0 18px}.progressbar div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--amber));transition:width .3s}.levelgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}.levelcard{padding:20px;background:#1e293b;border:1px solid #334155;border-radius:18px}.levelcard h3{margin:8px 0}.levelcard p{color:var(--muted);font-size:14px;line-height:1.6}.levelcard .emoji{font-size:32px}.levelcard button{width:100%;margin-top:8px}.levelcard.locked{opacity:.55}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.question{font-size:clamp(19px,3vw,25px);line-height:1.7;margin:20px 0;cursor:pointer;border-radius:12px;padding:8px;transition:background .2s}.question:active{background:#334155}.question-audio{width:46px;height:46px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:23px;line-height:1;vertical-align:middle}.question-audio:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.options{display:grid;gap:10px}.option{background:#1e293b;color:var(--text);border:1px solid #334155;text-align:right;padding:15px;border-radius:14px}.option.correct{border-color:var(--green);background:#14532d}.option.wrong{border-color:var(--red);background:#7f1d1d}.feedback{padding:14px;border-radius:12px;margin-top:14px;line-height:1.7;background:#1e293b;color:var(--muted);min-height:48px}.feedback.good{background:#14532d;color:#bbf7d0}.feedback.bad{background:#7f1d1d;color:#fecdd3}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.badgegrid{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.badgeitem{border:1px solid #334155;background:#1e293b;padding:12px 16px;border-radius:14px}.badgeitem.earned{border-color:#eab308;background:#713f12;color:#fef3c7}.notice{font-size:13px;color:var(--muted);line-height:1.8}.ordergrid{display:grid;gap:12px}.orderrow{display:grid;grid-template-columns:65px 1fr;gap:12px;align-items:center}.orderrow label{color:var(--gold);font-weight:bold}.orderrow select{width:100%;padding:13px;background:#1e293b;color:white;border:1px solid #334155;border-radius:12px}.footer{text-align:center;color:#64748b;font-size:12px;margin-top:30px}
+
+/* صور توضيحية وإنفوجرافيك فرعوني مخصص */
+.question-visual{display:grid;grid-template-columns:minmax(110px,.72fr) minmax(0,1.6fr);gap:16px;align-items:stretch;margin:14px 0 20px;padding:16px;border:1px solid #b45309;border-radius:20px;background:linear-gradient(135deg,#451a03,#1e293b 70%,#0f172a);overflow:hidden}
+.visual-picture{min-height:150px;display:flex;align-items:center;justify-content:center;position:relative;border-radius:16px;background:radial-gradient(circle at 50% 40%,#78350f,#1e293b 70%);font-size:clamp(48px,7vw,78px);isolation:isolate}
+.visual-picture:before,.visual-picture:after{content:"";position:absolute;border:1px solid #facc1566;border-radius:50%;width:110px;height:110px;z-index:-1}
+.visual-picture:after{width:145px;height:145px;border-style:dashed;animation:spinVisual 18s linear infinite}
+.visual-picture .visual-mini{position:absolute;font-size:27px;filter:drop-shadow(0 2px 4px #0007)}
+.visual-mini.one{top:14px;right:12px}.visual-mini.two{bottom:14px;left:12px}.visual-heading{font-weight:900;color:#fde047;margin-bottom:11px;font-size:16px}
+.infographic-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.info-step{background:#0f172a;border:1px solid #334155;border-radius:13px;padding:10px 7px;text-align:center;min-width:0}
+.info-step .step-icon{display:block;font-size:25px;margin-bottom:5px}.info-step b{display:block;color:#f8fafc;font-size:12px;line-height:1.45}.info-step small{display:block;color:#cbd5e1;font-size:11px;line-height:1.5;margin-top:4px}
+.info-ribbon{font-size:12px;color:#fef08a;margin-top:10px;line-height:1.6}
+@keyframes spinVisual{to{transform:rotate(360deg)}}
+@media(max-width:560px){.question-visual{grid-template-columns:1fr;gap:12px}.visual-picture{min-height:115px}.infographic-steps{gap:6px}.info-step{padding:8px 4px}.info-step b{font-size:11px}.info-step small{font-size:10px}}
+
+@media(max-width:700px){.hero{grid-template-columns:1fr}.mascot{font-size:70px}.mascotbox{order:-1}.levelgrid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}.wrap{margin-top:18px}.helper{left:10px;bottom:10px}.helper-bubble{max-width:190px}}
+.helper{position:fixed;left:22px;bottom:18px;z-index:8;display:flex;align-items:flex-end;gap:10px;direction:ltr;pointer-events:none}.helper-bubble{direction:rtl;max-width:240px;background:#fff;color:#0f172a;border:2px solid var(--gold);border-radius:17px 17px 4px 17px;padding:10px 13px;font-size:13px;line-height:1.6;box-shadow:0 8px 25px #0005}.helper-bot{width:74px;height:92px;position:relative;filter:drop-shadow(0 8px 10px #0005);animation:bob 2.5s ease-in-out infinite}.bot-antenna{position:absolute;top:0;left:34px;width:5px;height:13px;background:#eab308;border-radius:5px}.bot-antenna:after{content:"";position:absolute;top:-5px;left:-4px;width:13px;height:13px;border-radius:50%;background:#fde047;box-shadow:0 0 12px #fde047}.bot-face{position:absolute;top:12px;left:5px;width:64px;height:48px;background:linear-gradient(135deg,#fef9c3,#fef08a);border:4px solid #b45309;border-radius:18px;box-shadow:inset 0 -5px #d97706}.bot-face i{position:absolute;top:14px;width:9px;height:12px;border-radius:50%;background:#0f172a}.bot-face i:first-child{left:13px}.bot-face i:nth-child(2){right:13px}.bot-face b{position:absolute;bottom:7px;left:23px;width:14px;height:5px;border-radius:0 0 8px 8px;background:#b45309}.bot-body{position:absolute;bottom:0;left:17px;width:40px;height:30px;border:3px solid #b45309;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#eab308);color:#0f172a;font-weight:900;text-align:center;padding-top:4px}.bot-body:before,.bot-body:after{content:"";position:absolute;top:7px;width:7px;height:17px;border-radius:5px;background:#fef08a;border:2px solid #b45309}.bot-body:before{left:-11px}.bot-body:after{right:-11px}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.modal{display:none;position:fixed;inset:0;z-index:20;background:#0f172acc;padding:18px;align-items:center;justify-content:center}.modal.open{display:flex}.modal-card{width:min(560px,100%);max-height:85vh;overflow:auto;background:#1e293b;border:1px solid #eab308;border-radius:22px;padding:24px;box-shadow:0 20px 80px #0008}.instruction-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.instruction-card{display:flex;gap:12px;align-items:flex-start;background:#0f172a;border:1px solid #334155;border-radius:15px;padding:14px}.instruction-card>span{font-size:27px;flex:0 0 auto}.instruction-card b{color:#f8fafc}.instruction-card p{margin:5px 0 0;color:var(--muted);line-height:1.75;font-size:14px}.sound-toggle{width:42px;height:42px;padding:0;font-size:20px;display:inline-flex;align-items:center;justify-content:center}.sound-toggle.muted{border-color:var(--red);background:#7f1d1d}.instruction-list{line-height:1.9;color:#cbd5e1;padding-right:23px}.instruction-list li{margin-bottom:8px}.completion-card{text-align:center;width:min(560px,100%)}.completion-trophy{font-size:76px;animation:bob 1.8s ease-in-out infinite}.completion-score{font-size:30px;color:var(--gold);font-weight:900;margin:14px 0}.completion-badge{display:inline-block;padding:14px 18px;border:1px solid #eab308;background:#713f12;color:#fef3c7;border-radius:16px;font-size:20px;font-weight:900;margin:10px 0 18px}.completion-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}.level-percent{font-size:22px;font-weight:900;color:var(--gold);margin:10px 0}.badge-missed{display:inline-block;padding:14px 18px;border:1px dashed #64748b;background:#0f172a;color:#94a3b8;border-radius:16px;font-size:18px;font-weight:800;margin:10px 0 18px}.route-map{margin:18px 0 8px;padding:18px 14px;background:#0f172a;border:1px solid #334155;border-radius:18px}.route-line{display:flex;align-items:center;gap:6px;direction:rtl}.route-stop{flex:1;min-width:0;text-align:center;font-size:12px;color:#94a3b8}.route-stop .pin{display:block;font-size:25px;margin-bottom:6px}.route-stop.reached{color:#4ade80}.route-track{height:4px;flex:1;background:#334155;border-radius:8px;position:relative}.route-track.done{background:linear-gradient(90deg,#4ade80,#facc15)}.plane{font-size:35px;text-align:center;animation:fly 2.2s ease-in-out infinite;filter:drop-shadow(0 0 12px #facc1588)}@keyframes fly{0%,100%{transform:translateX(-8px) translateY(3px) rotate(-7deg)}50%{transform:translateX(8px) translateY(-8px) rotate(5deg)}}.travel-path{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0;padding:22px;background:#0f172a;border:1px solid #334155;border-radius:18px}.travel-city{padding:12px 16px;background:#1e293b;border:1px solid #334155;border-radius:14px;text-align:center}.travel-city strong{display:block;margin-top:5px}.travel-plane{font-size:42px;animation:fly 1.8s ease-in-out infinite}.travel-note{color:var(--muted);line-height:1.8}
+
+/* لوحة متابعة تفاعلية */
+.dashboard{margin-top:20px}.dash-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.dash-controls select{padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:white}.dash-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.dash-kpi{padding:15px;background:#0f172a;border:1px solid #334155;border-radius:15px}.dash-kpi span{display:block;color:var(--muted);font-size:12px;line-height:1.6}.dash-kpi strong{display:block;font-size:25px;color:var(--gold);margin-top:5px}.dash-level{padding:14px;background:#0f172a;border:1px solid #334155;border-radius:14px;margin:10px 0}.dash-level-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.dash-level .progressbar{margin:8px 0}.dash-level .progressbar div{background:linear-gradient(90deg,var(--green),var(--gold))}.dash-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+@media(max-width:650px){.dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.nav-icons{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.nav-icons button{padding:8px 11px;background:#1e293b;color:#f8fafc;border:1px solid #334155;font-size:13px}
+.nav-icons button:hover{background:#334155}
+#welcome .welcome-card{max-width:760px;margin:5vh auto;text-align:center}
+#welcome .welcome-card input{font-size:18px;text-align:center}
+#welcome .welcome-robot{font-size:82px;margin:8px}
+#home .hero{display:none}
+#home .panel.dashboard{margin-top:20px}
+#home .panel.map-panel{margin-top:0}
+.celebrate-layer{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.celebrate-piece{position:absolute;top:-35px;font-size:26px;animation:fallCelebrate 1.5s ease-out forwards}
+@keyframes fallCelebrate{to{transform:translateY(110vh) rotate(650deg);opacity:0}}
+.good-pop{animation:goodPop .55s ease}
+@keyframes goodPop{0%{transform:scale(.92)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media(max-width:700px){.instruction-grid{grid-template-columns:1fr}.nav-icons{width:100%;justify-content:flex-start}.nav-icons button{flex:1;min-width:75px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🏛️ رحالة <span>بناة الأهرام</span></div>
+  <div class="topstats"><div class="pill">⭐ النقاط: <b id="score">0</b></div><div class="pill">🏅 المستويات: <b id="completed">0</b>/4</div><button class="secondary sound-toggle" id="audioToggle" onclick="toggleAudio()" aria-label="كتم الصوت" title="كتم الصوت">🔊</button></div>
+  <nav class="nav-icons" id="mainNav" aria-label="التنقل الرئيسي" style="display:none">
+    <button onclick="goHome()">🏠 الرئيسية</button>
+    <button onclick="goToSection('routePanel')">🗺️ الخريطة</button>
+    <button onclick="goToSection('levelsPanel')">🎯 المستويات</button>
+    <button onclick="goToSection('learnerDashboard')">📊 متابعة الطالب</button>
+    <button onclick="showInstructions()">📖 التعليمات</button>
+  </nav>
+</header>
+<main class="wrap">
+<section id="welcome" class="screen active">
+  <div class="panel welcome-card">
+    <div class="eyebrow">PHARAOHS BUILDERS CHALLENGE • الصف الأول الإعدادي</div>
+    <div class="welcome-robot">🧙‍♂️</div>
+    <h1>أهلًا يا رحالة المستقبل!</h1>
+    <p class="muted">أنا إيمحوتب، المعمار والحكيم الفرعوني. سأرافقك في رحلة عبر الزمن لاستكشاف أسرار عصر بناة الأهرام والمجد القديم.</p>
+    <label for="playerName">اكتب اسمك يا بطل التاريخ</label><br>
+    <input id="playerName" maxlength="24" placeholder="اسم الرحالة" style="margin:12px 0 18px;padding:14px;width:min(100%,360px);border-radius:12px;border:1px solid #334155;background:#0f172a;color:white">
+    <div><button class="primary" onclick="startGame()">🚀 ابدأ الرحلة التاريخية</button></div>
+    <p class="notice">سيتم حفظ تقدمك ونقاطك على هذا الجهاز تلقائيًا.</p>
+  </div>
+</section>
+<section id="home" class="screen">
+  <div class="panel map-panel" id="routePanel"><div class="sectionhead"><h2>🗺️ خريطة الرحلة عبر الزمن</h2><span class="muted" id="progressText">0 من 4 مستويات مكتملة</span></div><p class="muted">كل مستوى عصري محطة في رحلتك الفرعونية. عندما تنهيه، ستطير مركبة الزمن إلى المحطة التالية!</p><div class="progressbar"><div id="progressFill"></div></div><div id="routeMap" class="route-map"></div><div id="levelsPanel"><h2>🎯 اختر المستوى</h2><div id="levelGrid" class="levelgrid"></div></div></div>
+  <div class="panel dashboard" id="learnerDashboard">
+    <div class="sectionhead"><div><div class="eyebrow">HISTORICAL LEARNER ANALYTICS</div><h2>📊 لوحة متابعة تقدم الباحث التاريخي</h2></div><div class="dash-controls"><label for="dashFilter">عرض:</label><select id="dashFilter" onchange="renderDashboard()"><option value="all">كل المستويات</option><option value="0">المستوى الأول</option><option value="1">المستوى الثاني</option><option value="2">المستوى الثالث</option><option value="3">المستوى الرابع</option></select><button class="secondary" onclick="renderDashboard()">🔄 تحديث البيانات</button></div></div>
+    <p class="muted">تابعي النقاط، وعدد الأسئلة المجابة، والدقة التاريخية، ونسبة التقدم لكل محطة من 5 أسئلة. تتحديث البيانات تلقائيًا بعد الإجابة.</p>
+    <div class="dash-kpis" id="dashKpis"></div><div id="dashLevels"></div><p class="notice" id="dashHint">تُحفظ البيانات على هذا الجهاز فقط. دقة الإجابات محسوبة من الأسئلة التي أُجيب عنها.</p>
+  </div>
+</section>
+<section id="game" class="screen">
+  <div class="panel">
+    <div class="sectionhead"><div><div class="eyebrow" id="levelEyebrow">المستوى الأول</div><h2 id="levelTitle">بوابة العصر العتيق</h2></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="pill" id="questionCounter">السؤال 1</div><button class="secondary" onclick="returnToDashboard()" aria-label="العودة إلى الصفحة الرئيسية لمتابعة التقدم" title="العودة للصفحة الرئيسية ومتابعة التقدم">🏠 الرئيسية</button></div></div>
+    <p class="muted" id="levelIntro">أجب عن الأسئلة لتكتشف أسرار تأسيس الدولة واستقرارها.</p>
+    <div class="progressbar"><div id="questionFill"></div></div>
+    <div id="questionArea"></div>
+  </div>
+</section>
+<section id="results" class="screen">
+  <div class="panel" style="text-align:center"><div class="mascot">👑</div><div class="eyebrow">HISTORICAL MISSION COMPLETE</div><h1>أنت الآن <span style="color:var(--gold)">حارس التاريخ الفرعوني!</span></h1><p id="finalMessage" class="muted"></p><div class="badgegrid" id="finalBadges" style="justify-content:center"></div><h2>نتيجتك: <span id="finalScore">0</span> نقطة</h2><div class="actions" style="justify-content:center"><button class="primary" onclick="goHome()">العودة للخريطة</button><button class="secondary" onclick="resetGame()">إعادة الرحلة من البداية</button></div></div>
+</section>
+<div class="footer">رحالة بناة الأهرام • لعبة تعليمية تفاعلية تعمل دون اتصال بالإنترنت</div>
+</main>
+<div id="helper" class="helper" aria-live="polite">
+  <div class="helper-bubble" id="helperBubble">أهلًا يا بطل! أنا إيمحوتب، وسأرافقك في كل محطة تاريخية.</div>
+  <div class="helper-bot" aria-label="شخصية إيمحوتب الفرعونية الكرتونية"><span class="bot-antenna"></span><span class="bot-face"><i></i><i></i><b></b></span><span class="bot-body">𓋹</span></div>
+</div>
+<div id="instructionsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="instructionsTitle">
+  <div class="modal-card">
+    <div class="sectionhead"><h2 id="instructionsTitle">📖 تعليمات رحلة الاستكشاف</h2><button class="secondary" onclick="closeInstructions()" aria-label="إغلاق التعليمات">✕</button></div>
+    <div class="instruction-grid">
+      <div class="instruction-card"><span>🎯</span><div><b>ابدأ الرحلة</b><p>اكتب اسمك، ثم خُض المستويات الأربعة الفرعونية بالترتيب. كل مستوى يحتوي على <b>5 أسئلة وألغاز</b>.</p></div></div>
+      <div class="instruction-card"><span>🧠</span><div><b>أجب وتعلّم</b><p>لكل سؤال محاولة واحدة. الإجابة الصحيحة تمنحك <b>10 نقاط</b>، والخاطئة تخصم <b>5 نقاط</b> وتظهر لك الإجابة الصحيحة وتفسيرها التاريخي.</p></div></div>
+      <div class="instruction-card"><span>⚡</span><div><b>اجمع مكافأة السرعة</b><p>إذا أجبت إجابة صحيحة خلال أقل من 10 ثوانٍ، تحصل على <b>5 نقاط إضافية</b>.</p></div></div>
+      <div class="instruction-card"><span>🚀</span><div><b>افتح المستوى التالي</b><p>إذا حققت <b>50٪ أو أكثر</b> في المستوى، تكون قد اجتزته وتنتقل إلى العصر التالي.</p></div></div>
+      <div class="instruction-card"><span>🏅</span><div><b>احصل على الشارة</b><p>تُمنح شارة المستوى عند تحقيق <b>60٪ أو أكثر</b>. من 50٪ إلى أقل من 60٪ تجتاز المستوى لكن دون شارة أثرية.</p></div></div>
+      <div class="instruction-card"><span>🔊</span><div><b>تحكّم في الصوت</b><p>اضغط أيقونة السماعة لقراءة البرديات والأسئلة وسماع التشجيع، واضغطها كتم الصوت فورًا.</p></div></div>
+      <div class="instruction-card"><span>🧙‍♂️</span><div><b>إيمحوتب يساعدك</b><p>اقرأ التلميحات والتفسيرات التاريخية بعد كل إجابة، وتعلّم أسرار الأجداد.</p></div></div>
+      <div class="instruction-card"><span>📊</span><div><b>تابع إنجازك</b><p>استخدم الخريطة ولوحة متابعة الباحث لمعرفة نقاطك، ونسبة دقة إجاباتك، والشارات الحاصل عليها.</p></div></div>
+      <div class="instruction-card"><span>💾</span><div><b>حفظ التقدم</b><p>يُحفظ تقدمك ونقاطك تلقائيًا على هذا الجهاز وفي المتصفح نفسه.</p></div></div>
+    </div>
+    <button class="primary" onclick="closeInstructions()">فهمت، لنبدأ!</button>
+  </div>
+</div>
+<div id="levelCompleteModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+  <div class="modal-card completion-card">
+    <div class="completion-trophy">🏺</div>
+    <div class="eyebrow">ERA COMPLETED</div>
+    <h2 id="completeTitle">أحسنت يا رحالة التاريخ!</h2>
+    <p id="completeMessage" class="muted"></p>
+    <div class="level-percent">نتيجة المستوى: <span id="completePercent">0</span>%</div>
+    <div class="completion-score">⭐ مجموع نقاطك: <span id="completeScore">0</span></div>
+    <p class="muted" id="badgeCaption">شارة المستوى:</p>
+    <div class="completion-badge" id="completeBadge"></div>
+    <div class="completion-actions">
+      <button class="primary" id="completeContinue" onclick="continueAfterLevel()">المتابعة</button>
+      <button class="secondary" id="completeReplay" onclick="retryCurrentLevel()">🔁 إعادة المستوى</button>
+      <button class="secondary" onclick="closeLevelCompleteToMap()">🗺️ العودة للخريطة</button>
+    </div>
+  </div>
+</div>
+<div id="travelModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="travelTitle">
+  <div class="modal-card completion-card">
+    <div class="eyebrow">𓊝 رحلة آلة الزمن الفرعونية</div>
+    <h2 id="travelTitle">آلة الزمن تتحرك!</h2>
+    <p id="travelMessage" class="travel-note"></p>
+    <div class="travel-path"><div class="travel-city"><span id="travelFromEmoji">🏛️</span><strong id="travelFrom">المستوى الأول</strong></div><div class="travel-plane">⛵</div><div class="travel-city"><span id="travelToEmoji">📐</span><strong id="travelTo">المستوى الثاني</strong></div></div>
+    <button class="primary" id="travelStart" onclick="landAtNextLevel()">هبوط وبدء العصر التالي</button>
+  </div>
+</div>
+</main>
+<script>
+const levels=[
+ {title:"بوابة العصر العتيق",name:"المستوى الأول",emoji:"🏛️",desc:"تعرّف على توحيد القطرين وتأسيس الأسرتين الأولى والثانية.",badge:"🏛️ مكتشف الأصول",questions:[
+ {q:"مؤسس الأسرة الأولى وموحد القطرين والذي اتخذ من مدينة «منف» عاصمة موحدة هو الملك:",opts:["زوسر","نعرمر (مينا)","سنفرو"],a:1,why:"الملك نعرمر (مينا) هو مؤسس الأسرة الأولى وموحد القطرين واتخذ منف عاصمة للبلاد."},
+ {q:"شمل العصر العتيق الأسرتين الأولى والثانية وتميز بالاستقرار والاهتمام بالحصون والأنشطة الاقتصادية.",opts:["صح","خطأ"],a:0,why:"تميز العصر العتيق بالاستقرار وتوحيد البلاد والاهتمام بالأمن والأنشطة الاقتصادية."},
+ {q:"تحولت المقابر في العصر العتيق فوراً إلى أهرامات كاملة ضخمة ذات ست مصاطب.",opts:["صح","خطأ"],a:1,why:"كانت المقبرة في العصر العتيق عبارة عن حفرة ثم مصطبة واحدة فقط، ولم تصبح أهرامات مدرجة إلا في عهد زوسر."},
+ {q:"اهتم ملوك العصر العتيق بتأمين حدود مصر وطرق التجارة الصحراوية واستغلال المناجم.",opts:["صح","خطأ"],a:0,why:"حرص الملوك على حماية الحدود وتأمين مناجم شبه جزيرة سيناء والأنشطة التجارية."},
+ {q:"تسمية العصر العتيق ترجع إلى أنه شهد بداية تأسيس وبناء المقومات الأساسية للحضارة المصرية الموحدة.",opts:["صح","خطأ"],a:0,why:"العصر العتيق هو عصر البدايات والتأسيس وبناء الأسرتين الأولى والثانية."}]},
+ {title:"كاشف أسرار الملوك والعمارة",name:"المستوى الثاني",emoji:"📐",desc:"اكتشف إنجازات ملوك الدولة القديمة وتطور شكل المقابر والأهرامات.",badge:"📐 مهندس الأهرام",questions:[
+ {q:"من هو الملك الذي غير في أسلوب المقابر الملكية وتحولت في عهده إلى هرم مدرج بسقارة مكون من 6 مصاطب؟",opts:["الملك خوفو","الملك زوسر","الملك خفرع"],a:1,why:"الملك زوسر هو صاحب الهرم المدرج بسقارة وهو أول من غير في أسلوب المقابر الملكية بمساعدة وزيره إيمحوتب."},
+ {q:"لُقب بالملك المحسن المحبوب وأرسل أسطولاً بحرياً لإحضار خشب الأرز من فينيقيا، وهو مؤسس الأسرة الرابعة:",opts:["الملك سنفرو","الملك أوسركاف","الملك خفرع"],a:0,why:"الملك سنفرو حكم 24 عاماً بالعدل والاستقرار فلُقب بالملك المحسن المحبوب."},
+ {q:"صاحب الهرم الأكبر بالجيزة الذي يعد معجزة معمارية هندسية بنيت على مساحة 13 فداناً هو الملك:",opts:["خفرع","منكاورع","خوفو"],a:2,why:"الملك خوفو هو صاحب الهرم الأكبر الذي تميز ببراعة الهندسة وضخامة البناء."},
+ {q:"أمَرَ بنحت تمثال «أبو الهول» الذي يجمع بين قوة الأسد وعقل الإنسان وهو صاحب الهرم الأوسط:",opts:["الملك خفرع","الملك زوسر","الملك أوسركاف"],a:0,why:"الملك خفرع هو صاحب الهرم الأوسط وأمر بنحت تمثال أبو الهول الشهير."},
+ {q:"كبير كاهنة الإله «رع» ومؤسس الأسرة الخامسة الذي اهتم ببناء معابد الشمس المكشوفة والمسلات الضخمة هو:",opts:["الملك أوسركاف","الملك بيبي الثاني","الملك أوناس"],a:0,why:"أوسركاف تولى الحكم وأسس الأسرة الخامسة واهتم بعبادة الإله رع وبناء معابد الشمس."}]},
+ {title:"غرفة المواجهة والأزمات",name:"المستوى الثالث",emoji:"⚔️",desc:"تدرّب على ترتيب أسباب وسلسلة أحداث ضعف الدولة القديمة وسقوطها.",badge:"⚔️ حارس الحضارة",questions:[
+ {q:"في أواخر عهد الأسرة السادسة، ضعفت هيبة الملوك وتزايد نفوذ حكام الأقاليم وخاصة في عهد الملك:",opts:["سنفرو","بيبي الثاني","زوسر"],a:1,why:"تزايد نفوذ حكام الأقاليم وتفككت السلطة المركزية في أواخر عهد الملك بيبي الثاني."},
+ {q:"ما النتيجة المباشرة لتفكك السلطة المركزية وزيادة نفوذ حكام الأقاليم في نهاية الدولة القديمة؟",opts:["بناء أهرامات أكبر","دخول البلاد في عصر الاضمحلال الأول وحالة من الفوضى","ازدهار التجارة الخارجية"],a:1,why:"أدى ضعف السلطة لتفكك البلاد ودخولها في عصر الاضمحلال الأول (الأسرات 7-10)."},
+ {q:"ظهرت أسرة نجحت في طرد الغزاة واستعادة الاستقرار مؤقتاً خلال عصر الاضمحلال الأول وهي أسرة مدينة:",opts:["أهناسيا","طيبة","منف"],a:0,why:"أسرة أهناسيا لعبت دوراً كبيراً في إعادة الاستقرار وطرد الأجانب في عصر الاضمحلال الأول."},
+ {q:"النجاح النهائي في إعادة توحيد مصر وإسقاط الأسرة العاشرة ليفتتح عصر الدولة الوسطى كان على يد أمراء:",opts:["الجيزة","سقارة","طيبة"],a:2,why:"استطاع أمراء طيبة توحيد البلاد مرة أخرى والقضاء على الفوضى ليبرز عصر الدولة الوسطى."},
+ {q:"أي ترتيب يمثل السلسلة التاريخية الصحيحة لانهيار واستعادة استقرار البلاد؟",opts:["ضعف الملوك ونفوذ الأقاليم ← فوضى واضمحلال ← دور أهناسيا ← توحيد أمراء طيبة","توحيد أمراء طيبة ← ضعف الملوك ← بناء الأهرام ← دور أهناسيا","بناء الأهرام ← دور أهناسيا ← ضعف الملوك ← الفوضى"],a:0,why:"التسلسل التاريخي يبدأ بضعف السلطة وتزايد الأقاليم ثم الفوضى، يليها دور أهناسيا ثم توحيد أمراء طيبة."}]},
+ {title:"التحدي النهائي وحسم اللقب",name:"المستوى الرابع",emoji:"👑",desc:"استخدم معرفتك لتأكيد النصوص الدينية والعلاقات الحضارية مع إفريقيا.",badge:"👑 حارس التاريخ",questions:[
+ {q:"دُونت «نصوص الأهرام» بالخط الهيروغليفي على جدران حجرة الدفن لحماية الملك في الحياة الآخرة داخل هرم الملك:",opts:["خوفو","أوناس","زوسر"],a:1,why:"هرم الملك أوناس (آخر ملوك الأسرة الخامسة) يضم أول نصوص دينية مدونة على الجدران وتعرف بنصوص الأهرام."},
+ {q:"امتدت العلاقات المصرية الإفريقية وقاد الرحالة «حرخوف» بعثات استكشافية إلى أعماق قارة إفريقيا في عهد الأسرة:",opts:["الأولى","السادسة","الثالثة"],a:1,why:"سجل الرحالة حرخوف على مقبرته بأسوان رحلاته الاستكشافية إلى إفريقيا في عهد الأسرة السادسة."},
+ {q:"انتشرت بعض العبادات المصرية القديمة في إفريقيا مثل عبادة الصقر في أوغندا، وانتقلت بعض الآلات الموسيقية لغرب إفريقيا.",opts:["صح","خطأ"],a:0,why:"تؤكد الآثار والتاريخ وجود تبادل وثيق وتأثير ثقافي وديني متبادل بين مصر ودول القارة الإفريقية."},
+ {q:"لماذا حرص المصريون القدماء على حفر وتدوين نصوص الأهرام وبناء المقابر الحصينة؟",opts:["لاعتقادهم في البعث والخلود ولتكون عوناً للمتوفى","لتزيين الجدران بدون هدف ديني","لإخفاء الحروف الهيروغليفية"],a:0,why:"بنى المصريون القدماء المقابر ودونوا النصوص لإيمانهم المطلق بالبعث والخلود بعد الموت."},
+ {q:"ما أفضل عبارة تعبر عن عبقرية المصري القديم في عصر بناة الأهرام وعلاقته بجيرانه؟",opts:["اقتصرت إنجازاتهم على الحرب فقط","برعوا في العمارة والهندسة وأسسوا علاقات تجارية وثقافية سلمية مع إفريقيا","لم تهتم مصر القديمة بالتجارة أو الفنون"],a:1,why:"تتجلى عظمتهم في بناء الأهرامات الضخمة وفي التبادل التجاري والثقافي الحضاري السلمي مع جوارهم الإفريقي."}]}
+];
+const orderOptions=["ضعف هيبة الملوك وتزايد نفوذ حكام الأقاليم في عهد بيبي الثاني","تفكك السلطة المركزية ودخول البلاد في عصر الاضمحلال الأول","قيام أسرة أهناسيا بطرد الغزاة وإعادة الأمن نسبياً","نجاح أمراء طيبة في إعادة توحيد البلاد وبداية عصر جديد"];
+const state={name:"",score:0,completed:[],badges:[],answered:[],outcomes:{},level:0,index:0,startedAt:0,orderDone:false,levelStartScore:0,levelBaseScores:{},levelScoreTotals:{},soundEnabled:true};
+function save(){localStorage.setItem("pharaohsHeroSave",JSON.stringify({...state,level:0,index:0}));updateStats()}
+function load(){try{const s=JSON.parse(localStorage.getItem("pharaohsHeroSave"));if(s){Object.assign(state,s);if(!s.outcomes){state.outcomes={};state.answered=[];state.badges=[];state.orderDone=false;}if(!state.outcomes)state.outcomes={};if(typeof state.soundEnabled!=="boolean")state.soundEnabled=true;if(!state.levelBaseScores)state.levelBaseScores={};if(!state.levelScoreTotals)state.levelScoreTotals={};state.level=0;state.index=0}}catch(e){}}
+function updateStats(){document.getElementById("score").textContent=state.score;document.getElementById("completed").textContent=state.completed.length;document.getElementById("progressText").textContent=`${state.completed.length} من 4 مستويات مكتملة`;document.getElementById("progressFill").style.width=(state.completed.length/4*100)+"%";renderLevels();renderRouteMap();renderDashboard()}
+function renderRouteMap(){const el=document.getElementById("routeMap");if(!el)return;el.innerHTML=`<div class="route-line">${levels.map((l,i)=>{const done=state.completed.includes(i),current=!done&&(i===0||state.completed.includes(i-1));return `${i?'<div class="route-track '+(state.completed.includes(i-1)?'done':'')+'"></div>':''}<div class="route-stop ${done?'reached':''}"><span class="pin">${done?'✅':l.emoji}</span>${i+1}. ${l.name}${state.badges.includes(l.badge)?'<br>🏅':''}</div>`}).join('')}</div><div class="plane" aria-label="مركبة الزمن تتقدم على الخريطة">⛵</div>`}
+function renderLevels(){const g=document.getElementById("levelGrid");g.innerHTML="";levels.forEach((l,i)=>{let done=state.completed.includes(i),unlocked=i===0||state.completed.includes(i-1);let d=document.createElement("div");d.className="levelcard"+(!unlocked?" locked":"");d.innerHTML=`<div class="emoji">${done?"✅":l.emoji}</div><h3>${i+1}. ${l.title}</h3><p>${l.desc}</p><p>${done?"مكتمل — يمكنك إعادته متى شئت":unlocked?"متاح للعب":"🔒 أكمل المستوى السابق أولًا"}</p><button class="${unlocked?"primary":"secondary"}" ${unlocked?"":"disabled"} onclick="beginLevel(${i})">${done?"🔁 إعادة المستوى":unlocked?"🚀 ابدأ الرحلة":"🔒 مغلق"}</button>`;g.appendChild(d)})}
+function levelStats(i){
+ const l=levels[i],total=l.order?1:l.questions.length,keys=Object.keys(state.outcomes||{}).filter(k=>k.startsWith(`${i}-`));
+ const answered=keys.length,correct=keys.filter(k=>state.outcomes[k]===true).length,wrong=keys.filter(k=>state.outcomes[k]===false).length;
+ return {total,answered,correct,wrong,accuracy:answered?Math.round(correct/answered*100):0,completion:Math.round(answered/total*100),passed:state.completed.includes(i),badge:state.badges.includes(l.badge)};
+}
+function renderDashboard(){
+ const filter=document.getElementById("dashFilter"),chosen=filter?filter.value:"all",indices=chosen==="all"?levels.map((_,i)=>i):[Number(chosen)];
+ const stats=indices.map(i=>({i,...levelStats(i)})),totalAnswered=stats.reduce((a,x)=>a+x.answered,0),totalCorrect=stats.reduce((a,x)=>a+x.correct,0),totalQuestions=stats.reduce((a,x)=>a+x.total,0),accuracy=totalAnswered?Math.round(totalCorrect/totalAnswered*100):0;
+ const k=document.getElementById("dashKpis"),rows=document.getElementById("dashLevels");if(!k||!rows)return;
+ k.innerHTML=`<div class="dash-kpi"><span>⭐ مجموع النقاط الكلي</span><strong>${state.score}</strong></div><div class="dash-kpi"><span>✍️ أسئلة تمت الإجابة عنها</span><strong>${totalAnswered}/${totalQuestions}</strong></div><div class="dash-kpi"><span>🎯 الدقة التاريخية</span><strong>${accuracy}%</strong></div><div class="dash-kpi"><span>🏅 الشارات المكتسبة</span><strong>${chosen==="all"?state.badges.length:stats.filter(x=>x.badge).length}</strong></div>`;
+ rows.innerHTML=stats.map(x=>{const l=levels[x.i];return `<div class="dash-level"><div class="dash-level-head"><strong>${l.emoji} ${l.name}: ${l.title}</strong><span>${x.passed?"✅ مكتمل":"⏳ قيد التقدم"}</span></div><div class="progressbar" aria-label="نسبة إنجاز الأسئلة"><div style="width:${x.completion}%"></div></div><div class="dash-meta"><span>إنجاز الأسئلة: ${x.completion}%</span><span>صحيح: ${x.correct}</span><span>خطأ: ${x.wrong}</span><span>الدقة: ${x.accuracy}%</span><span>${x.badge?`🏅 ${l.badge}`:"🔒 لا توجد شارة بعد"}</span></div></div>`}).join("");
+}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active")}
+function startGame(){const entered=document.getElementById("playerName").value.trim();if(!entered){document.getElementById("playerName").focus();document.getElementById("helperBubble").textContent="اكتب اسمك أولًا حتى أستطيع تشجيعك باسمك!";return}state.name=entered;save();document.getElementById("mainNav").style.display="flex";document.getElementById("helperBubble").textContent=`أهلًا يا ${state.name}! أنا إيمحوتب، هيا نبدأ الرحلة التاريخية!`;goHome()}
+function goHome(){updateStats();show("home");document.getElementById("mainNav").style.display=state.name?"flex":"none";window.scrollTo({top:0,behavior:"smooth"})}
+function goToSection(id){if(!state.name){show("welcome");return}goHome();setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"}),40)}
+function returnToDashboard(){save();goHome();document.getElementById("learnerDashboard").scrollIntoView({behavior:"smooth",block:"start"})}
+let cyberOnlineAudio=null;
+let cyberChimeContext=null;
+let cyberAudioQueue=[];
+let cyberAudioIndex=0;
+function splitArabicForTTS(message,maxLen=170){
+ const words=String(message||'').trim().split(/\s+/);const chunks=[];let current='';
+ for(const word of words){const next=current?current+' '+word:word;if(next.length>maxLen&&current){chunks.push(current);current=word;}else current=next;}
+ if(current)chunks.push(current);return chunks;
+}
+function speakOnlineArabic(message,helper){
+ if(!state.soundEnabled)return;
+ const text=String(message||'').trim();
+ if(!text)return;
+ if(!navigator.onLine){if(helper)helper.textContent='لتشغيل قراءة السؤال، اتصل بالإنترنت ثم اضغط على السؤال مرة أخرى.';return;}
+ try{
+  if(cyberOnlineAudio){cyberOnlineAudio.pause();cyberOnlineAudio.currentTime=0;}
+  cyberAudioQueue=splitArabicForTTS(text);cyberAudioIndex=0;
+  if(!cyberOnlineAudio)cyberOnlineAudio=new Audio();
+  cyberOnlineAudio.preload='auto';
+  cyberAudioQueue.onended=()=>{cyberAudioIndex++;playNextOnlineArabicChunk(helper);};
+  cyberOnlineAudio.onerror=()=>{if(helper)helper.textContent='تعذّر تحميل الصوت من خدمة القراءة. تأكد من الإنترنت وحاول مرة أخرى.';};
+  playNextOnlineArabicChunk(helper);
+ }catch(e){if(helper)helper.textContent='تعذّر تشغيل الصوت. تأكد من اتصال الإنترنت.';console.error(e);}
+}
+function playNextOnlineArabicChunk(helper){
+ if(cyberAudioIndex>=cyberAudioQueue.length){if(helper)helper.textContent='انتهت قراءة السؤال. اختر إجابتك!';return;}
+ const chunk=cyberAudioQueue[cyberAudioIndex];
+ const url='https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=ar&dt=t&q='+encodeURIComponent(chunk);
+ cyberOnlineAudio.src=url;
+ if(helper)helper.textContent='إيمحوتب يقرأ لك النص الفرعوني…';
+ const result=cyberOnlineAudio.play();
+ if(result&&typeof result.catch==='function')result.catch(err=>{if(helper)helper.textContent='المتصفح منع تشغيل الصوت. اضغط على السؤال مرة أخرى وتأكد من السماح بالصوت والإنترنت.';console.error('Online Arabic TTS playback error:',err);});
+}
+function speakArabic(message){speakOnlineArabic(message,document.getElementById('helperBubble'));}
+function stopCurrentAudio(){cyberAudioQueue=[];cyberAudioIndex=0;if(cyberOnlineAudio){cyberOnlineAudio.pause();cyberOnlineAudio.currentTime=0;cyberOnlineAudio.removeAttribute('src');cyberOnlineAudio.load();}if(cyberChimeContext){try{cyberChimeContext.close()}catch(e){}cyberChimeContext=null;}}
+function updateAudioButton(){const b=document.getElementById('audioToggle');if(!b)return;b.textContent=state.soundEnabled?'🔊':'🔇';b.classList.toggle('muted',!state.soundEnabled);b.setAttribute('aria-label',state.soundEnabled?'كتم الصوت':'تشغيل الصوت');b.title=state.soundEnabled?'كتم الصوت':'تشغيل الصوت';}
+function toggleAudio(){state.soundEnabled=!state.soundEnabled;if(!state.soundEnabled)stopCurrentAudio();updateAudioButton();save();}
+function readQuestion(text){
+ const helper=document.getElementById('helperBubble');
+ const message=String(text||'').trim();
+ if(!message){if(helper)helper.textContent='السؤال غير متاح للقراءة.';return;}
+ speakOnlineArabic(message,helper);
+}
+function bindQuestionAudio(text){
+ const play=(event)=>{if(event){event.preventDefault();event.stopPropagation();}readQuestion(text);};
+ const button=document.getElementById("questionAudioBtn");
+ if(button)button.onclick=play;
+ const question=document.querySelector("#questionArea .question");
+ if(question){
+   question.setAttribute("role","button");
+   question.setAttribute("tabindex","0");
+   question.setAttribute("aria-label","اضغط على نص السؤال لسماعه");
+   question.title="اضغط على السؤال لسماعه";
+   question.addEventListener("click",play);
+   question.addEventListener("keydown",(event)=>{if(event.key==="Enter"||event.key===" "){play(event);}});
+ }
+}
+
+function playCheerChime(){if(!state.soundEnabled)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C();cyberChimeContext=c;[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,c.currentTime+i*.11);g.gain.exponentialRampToValueAtTime(.12,c.currentTime+i*.11+.025);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+i*.11+.22);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*.11);o.stop(c.currentTime+i*.11+.24)});setTimeout(()=>c.close(),1200)}catch(e){}}
+function celebrate(){const layer=document.createElement("div");layer.className="celebrate-layer";document.body.appendChild(layer);const icons=["⭐","🏺","👑","🌟","📐","🏛️"];for(let i=0;i<28;i++){const el=document.createElement("span");el.className="celebrate-piece";el.textContent=icons[i%icons.length];el.style.left=(Math.random()*100)+"%";el.style.animationDelay=(Math.random()*.45)+"s";layer.appendChild(el)}setTimeout(()=>layer.remove(),2300)}
+function beginLevel(i){if(i>0&&!state.completed.includes(i-1))return;if(state.levelBaseScores[i]!==undefined){const previousContribution=Number(state.levelScoreTotals[i]||0);state.score-=previousContribution;state.levelBaseScores[i]=state.score;state.levelScoreTotals[i]=0;state.answered=state.answered.filter(k=>!k.startsWith(`${i}-`));Object.keys(state.outcomes).forEach(k=>{if(k.startsWith(`${i}-`))delete state.outcomes[k];});}else{state.levelBaseScores[i]=state.score;state.levelScoreTotals[i]=0;}state.level=i;state.index=0;state.orderDone=false;state.levelStartScore=state.score;save();document.getElementById("helperBubble").textContent=`أنا معك يا ${state.name||"بطل التاريخ"}! اقرأ البردية وفكّر جيدًا.`;show("game");renderQuestion()}
+function buildQuestionVisual(q,l){
+ const text=(q&&q.q?q.q:"")+" "+(l&&l.title?l.title:"");let v={art:"🏛️",one:"👑",two:"✨",title:"أسرار الحضارة المصرية القديمة",steps:[["📜","اقرأ البردية","تأمل الأحداث"],["🧠","استنتج","افحص الإنجازات"],["🏛️","احمِ تاريخك","اختر الإجابة الصحيحة"]]};
+ if(l&&l.order){v={art:"⚔️",one:"📜",two:"🏺",title:"سلسلة تدهور واستعادة استقرار الدولة",steps:[["📉","ضعف السلطة","تزايد نفوذ الأقاليم"],["🌪️","الفوضى","دخول عصر الاضمحلال"],["👑","النهضة والاستقرار","توحيد أمراء طيبة"]]};}
+ else if(/زوسر|سنفرو|خوفو|خفرع|أوسركاف|بيبي/.test(text)){v={art:"👑",one:"📐",two:"🏺",title:"إنجازات ملوك الدولة القديمة",steps:[["👑","الملك العظيم","صانع المجد"],["📐","العمارة والهندسة","تطور البناء والأهرام"],["📜","البردية الملكية","توثيق التاريخ"]]};}
+ else if(/هرم|أهرامات|المصاطب|مقبرة|نصوص/.test(text)){v={art:"📐",one:"𓋹",two:"𓀀",title:"تطور المقابر والإيمان بالخلود",steps:[["🧱","المصاطب والأهرام","تطور البناء المعماري"],["𓋹","البعث والخلود","الإيمان بالحياة الآخرة"],["📜","نصوص الأهرام","تعاويذ الجدران"]]};}
+ else if(/منف|توحيد|نعرمر|العتيق|الأسرة/.test(text)){v={art:"🏛️",one:"👑",two:"⚔️",title:"عصر تأسيس وتوحيد البلاد",steps:[["👑","توحيد القطرين","تأسيس الأسرة الأولى"],["🏛️","العاصمة منف","مركز الحكم الموحد"],["🛡️","تأمين الحدود","استقرار الدولة"]]};}
+ else if(/إفريقيا|حرخوف|تجارة|الآلات|عبادات/.test(text)){v={art:"⛵",one:"🌍",two:"🤝",title:"التواصل الحضاري والتجاري مع إفريقيا",steps:[["⛵","البعثات التجارية","الرحالة حرخوف"],["🤝","التبادل الثقافي","تأثير العبادات والموسيقى"],["🌍","الريادة المصرية","سلام وتواصل حضاري"]]};}
+ return `<section class="question-visual" aria-label="صورة توضيحية وإنفوجرافيك فرعوني للسؤال"><div class="visual-picture" role="img" aria-label="رسم توضيحي ${v.title}">${v.art}<span class="visual-mini one">${v.one}</span><span class="visual-mini two">${v.two}</span></div><div><div class="visual-heading">📊 إنفوجرافيك: ${v.title}</div><div class="infographic-steps">${v.steps.map((st,i)=>`<div class="info-step"><span class="step-icon">${st[0]}</span><b>${i+1}. ${st[1]}</b><small>${st[2]}</small></div>`).join("")}</div><div class="info-ribbon">💡 تذكّر: اقرأ النص التاريخي بتمعن قبل أن تختار إجابتك.</div></div></section>`;
+}
+function renderQuestion(){const l=levels[state.level];document.getElementById("levelEyebrow").textContent=l.name;document.getElementById("levelTitle").textContent=l.title;document.getElementById("levelIntro").textContent=l.desc;const area=document.getElementById("questionArea");area.innerHTML="";
+ if(l.order){document.getElementById("questionCounter").textContent="مهمة ترتيب خط الأحداث";document.getElementById("questionFill").style.width=(state.orderDone?100:0)+"%";area.innerHTML=buildQuestionVisual({q:"رتب أحداث ضعف الدولة واستعادتها"},l)+`<div class="question">ضعفت سلطة الملك وتفككت البلاد ثم استعادت وحدتها. رتّب خطوات الأحداث من 1 إلى 4.</div><div class="actions"><button class="secondary question-audio" type="button" aria-label="استمع إلى البردية" title="استمع إلى البردية" id="questionAudioBtn">🔊</button></div><div class="ordergrid">${[0,1,2,3].map(i=>`<div class="orderrow"><label>الحدث ${i+1}</label><select id="order${i}"><option value="">اختر الحدث...</option>${orderOptions.map((o,j)=>`<option value="${j}">${o}</option>`).join("")}</select></div>`).join("")}</div><div id="feedback" class="feedback">${state.orderDone?"سبق أن أنهيت هذه المهمة التاريخية، ولن تُحتسب النقاط مرة أخرى.":"فكّر بهدوء في ترتيب أسباب ونتائج ضعف الدولة."}</div><div class="actions"><button class="primary" id="orderAction" onclick="${state.orderDone?"completeLevel()":"checkOrder()"}">${state.orderDone?"المتابعة":"تحقّق من الترتيب"}</button></div>`;bindQuestionAudio("ضعفت سلطة الملك وتفككت البلاد ثم استعادت وحدتها. رتّب خطوات الأحداث من 1 إلى 4.");if(state.orderDone)document.querySelectorAll(".orderrow select").forEach(s=>s.disabled=true);return}
+ const qs=l.questions;const q=qs[state.index];const key=`${state.level}-${state.index}`;document.getElementById("questionCounter").textContent=`السؤال ${state.index+1} من ${qs.length}`;document.getElementById("questionFill").style.width=(state.index/qs.length*100)+"%";state.startedAt=Date.now();area.innerHTML=buildQuestionVisual(q,l)+`<div class="question">${q.q}</div><div class="actions"><button class="secondary question-audio" type="button" aria-label="استمع إلى البردية" title="استمع إلى البردية" id="questionAudioBtn">🔊</button></div><div class="options">${q.opts.map((o,j)=>`<button class="option" onclick="answer(${j})">${["أ","ب","ج","د"][j]}. ${o}</button>`).join("")}</div><div id="feedback" class="feedback">اختر إجابتك يا ${escapeHtml(state.name||"بطل التاريخ")}!</div><div class="actions"><button class="primary" id="nextBtn" style="display:none" onclick="nextQuestion()">السؤال التالي ←</button></div>`;
+ bindQuestionAudio(q.q);
+ if(state.answered.includes(key)){document.querySelectorAll(".option").forEach(b=>b.disabled=true);document.querySelectorAll(".option")[q.a].classList.add("correct");const fb=document.getElementById("feedback");fb.textContent=`يا ${state.name}، سبق أن أجبت عن هذا السؤال. ${q.why}`;document.getElementById("nextBtn").style.display="inline-block";document.getElementById("helperBubble").textContent=`هيا نكمل يا ${state.name}! هذا السؤال تم احتسابه سابقًا.`;}
+}
+function answer(n){
+ const l=levels[state.level],q=l.questions[state.index],key=`${state.level}-${state.index}`;
+ const buttons=[...document.querySelectorAll(".option")],fb=document.getElementById("feedback");
+ if(state.answered.includes(key)){return}
+ buttons.forEach(b=>b.disabled=true);
+ const nextBtn=document.getElementById("nextBtn");
+ if(n===q.a){
+   state.outcomes[key]=true;buttons[n].classList.add("correct");fb.className="feedback good";
+   let earned=0;
+   if(!state.answered.includes(key)){earned=10+(Date.now()-state.startedAt<10000?5:0);state.score+=earned;state.answered.push(key)}
+   fb.textContent=`أحسنت يا ${state.name}! ${q.why} ${earned?`حصلت على ${earned} نقطة${earned===15?" (بما فيها مكافأة السرعة)":""}.`:"سبق احتساب نقاط هذا السؤال."}`;
+   document.getElementById("helperBubble").textContent=`ممتاز يا ${state.name}! إجابة تاريخية صحيحة. أنت بطل!`;
+   playCheerChime();speakArabic("ممتاز! إجابة تاريخية صحيحة");celebrate();fb.classList.add("good-pop");
+ }else{
+   buttons[n].classList.add("wrong");buttons[q.a].classList.add("correct");
+   state.answered.push(key);state.outcomes[key]=false;state.score-=5;
+   fb.className="feedback bad";
+   fb.textContent=`للأسف يا ${state.name}، الإجابة خطأ. خُصمت 5 نقاط. ${q.why}`;
+   document.getElementById("helperBubble").textContent=`لا بأس يا ${state.name}، تعلّم من التاريخ واكمل التحدي.`;
+   speakArabic("لا بأس يا بطل، الخطأ بداية التعلم");
+ }
+ nextBtn.style.display="inline-block";nextBtn.textContent=state.index<l.questions.length-1?"السؤال التالي ←":"إنهاء المستوى ✓";
+ save();
+}
+function nextQuestion(){if(state.index<levels[state.level].questions.length-1){state.index++;renderQuestion()}else completeLevel()}
+function checkOrder(){
+ const vals=[0,1,2,3].map(i=>document.getElementById("order"+i).value),fb=document.getElementById("feedback");
+ if(state.orderDone){return}
+ if(vals.some(v=>v==="")||new Set(vals).size!==4){fb.className="feedback bad";fb.textContent="اختَر الأحداث الأربعة دون تكرار قبل تأكيد إجابتك.";return}
+ document.querySelectorAll(".orderrow select").forEach(s=>s.disabled=true);
+ const correct=vals.map(Number).join(",")==="0,1,2,3";
+ state.outcomes[`${state.level}-order`]=correct;
+ if(correct){
+   state.score+=20;state.orderDone=true;fb.className="feedback good";
+   fb.textContent=`رائع يا ${state.name}! ترتيب تاريخي صحيح، وحصلت على 20 نقطة. تبدأ الأحداث بضعف السلطة وتزايد الأقاليم ثم الفوضى يليها دور أهناسيا ثم توحيد البلاد على يد أمراء طيبة.`;
+   document.getElementById("helperBubble").textContent=`أبدعت يا ${state.name}! فهمت التاريخ بدقة.`;
+   playCheerChime();speakArabic("ممتاز! إجابة صحيحة");celebrate();fb.classList.add("good-pop");
+ }else{
+   state.score-=5;state.orderDone=true;fb.className="feedback bad";
+   fb.textContent=`يا ${state.name}، خُصمت 5 نقاط. الترتيب التاريخي الصحيح هو: ${orderOptions.join(" ← ")}. تذكّر تتابع أسباب الضعف ثم النهضة.`;
+   document.getElementById("helperBubble").textContent=`تعلمنا حدثاً جديداً يا ${state.name}. هيا نكمل!`;
+   speakArabic("لا بأس يا بطل، الخطأ بداية التعلم");
+ }
+ const btn=document.createElement("button");btn.className="primary";btn.style.marginTop="12px";btn.textContent="إنهاء المستوى وعرض النتيجة";btn.onclick=completeLevel;fb.appendChild(document.createElement("br"));fb.appendChild(btn);save();
+}
+function getLevelPercent(i){
+ const l=levels[i],total=l.questions.length;let correct=0;
+ for(let q=0;q<total;q++)if(state.outcomes[`${i}-${q}`]===true)correct++;
+ return Math.round(correct/total*100);
+}
+function completeLevel(){
+ const i=state.level,percent=getLevelPercent(i),passed=percent>=50,badgeEarnedNow=percent>=60;
+ if(passed&&!state.completed.includes(i))state.completed.push(i);
+ if(badgeEarnedNow&&!state.badges.includes(levels[i].badge))state.badges.push(levels[i].badge);
+ const hasBadge=state.badges.includes(levels[i].badge);
+ state.levelScoreTotals[i]=state.score-(state.levelBaseScores[i]??state.score);
+ save();updateStats();
+ document.getElementById("completeTitle").textContent=passed?(badgeEarnedNow?`أحسنت يا ${state.name||"بطل التاريخ"}! 🎉`:`عمل رائع يا ${state.name||"رحالة"}! 🚀`):`واصل المحاولة يا ${state.name||"رحالة"}! 💪`;
+ document.getElementById("completeMessage").textContent=badgeEarnedNow?`اجتزت ${levels[i].title} بنجاح وحققت 60٪ أو أكثر؛ لذلك حصلت على الشارة الأثرية للمستوى. إيمحوتب فخور بك!`:hasBadge?`أكملت إعادة ${levels[i].title} بنسبة ${percent}٪. شارة هذا المستوى التي حصلت عليها سابقًا ما زالت محفوظة.`:passed?`اجتزت ${levels[i].title} وفتحت العصر التالي لأن نتيجتك 50٪ أو أكثر. تحتاج إلى 60٪ للحصول على الشارة الأثرية.`:`نتيجتك أقل من 50٪، لذلك لم تجتز العصر بعد. لا تقلق! راجع التفسيرات وحاول مرة أخرى لفتح العصر التالي.`;
+ document.getElementById("completePercent").textContent=percent;
+ document.getElementById("completeScore").textContent=state.score;
+ document.getElementById("badgeCaption").textContent=hasBadge?"🏺 شارة المستوى الأثرية:": "🔒 لم تحصل على شارة هذه المرة";
+ const badge=document.getElementById("completeBadge");badge.textContent=hasBadge?levels[i].badge:(passed?"اجتزت المستوى بلا شارة":"لم يُجتز المستوى بعد");badge.className=hasBadge?"completion-badge":"badge-missed";
+ document.getElementById("completeContinue").textContent=!passed?(state.completed.includes(i)?"العودة للمستويات":"🔄 إعادة المحاولة"):(i===levels.length-1?"عرض النتيجة النهائية":"⛵ السفر للعصر التالي");
+ document.getElementById("helperBubble").textContent=hasBadge?`برافو يا ${state.name||"بطل"}! شارة ${levels[i].badge} محفوظة في إنجازاتك الأثرية.`:passed?`رائع يا ${state.name||"بطل"}! اجتزت المستوى بنسبة ${percent}٪. حاول الوصول إلى 60٪ للشارة.`:`واصل يا ${state.name||"بطل"}! تحتاج إلى 50٪ لاجتياز المستوى.`;
+ show("home");document.getElementById("levelCompleteModal").classList.add("open");
+}
+function retryCurrentLevel(){const i=state.level;document.getElementById("levelCompleteModal").classList.remove("open");state.score-=Number(state.levelScoreTotals[i]||0);state.levelBaseScores[i]=state.score;state.levelScoreTotals[i]=0;state.answered=state.answered.filter(k=>!k.startsWith(`${i}-`));Object.keys(state.outcomes).forEach(k=>{if(k.startsWith(`${i}-`))delete state.outcomes[k];});state.index=0;state.startedAt=0;state.orderDone=false;save();show("game");renderQuestion();}
+
+function continueAfterLevel(){
+ const i=state.level;if(getLevelPercent(i)<50){if(state.completed.includes(i)){document.getElementById("levelCompleteModal").classList.remove("open");show("home");return;}retryCurrentLevel();return;}document.getElementById("levelCompleteModal").classList.remove("open");
+ if(i===levels.length-1){document.getElementById("finalMessage").textContent=`أحسنت ${state.name||"أيها الرحالة العظيم"}! أنهايت المهمات الفرعونية الأربع. تُمنح شارة كل مستوى عند تحقيق 60٪ أو أكثر.`;document.getElementById("finalScore").textContent=state.score;document.getElementById("finalBadges").innerHTML=state.badges.length?levels.filter(l=>state.badges.includes(l.badge)).map(l=>`<div class="badgeitem earned">${l.badge}</div>`).join(""):'<p class="muted">لم تحصل على شارات بعد. أعد المستويات وحاول تحقيق 60٪ على الأقل.</p>';show("results");}
+ else{const next=i+1;document.getElementById("travelFromEmoji").textContent=levels[i].emoji;document.getElementById("travelFrom").textContent=levels[i].name;document.getElementById("travelToEmoji").textContent=levels[next].emoji;document.getElementById("travelTo").textContent=levels[next].name;document.getElementById("travelTitle").textContent=`مركبة الزمن متجهة إلى ${levels[next].name} ⛵`;document.getElementById("travelMessage").textContent=`أغلقت محطة ${levels[i].name}. إيمحوتب يرافقك عبر الزمن إلى محطة ${levels[next].name}!`;document.getElementById("travelModal").classList.add("open");}
+}
+function landAtNextLevel(){document.getElementById("travelModal").classList.remove("open");beginLevel(state.level+1)}
+function closeLevelCompleteToMap(){document.getElementById("levelCompleteModal").classList.remove("open");goHome()}
+function showInstructions(){document.getElementById("instructionsModal").classList.add("open")}
+function closeInstructions(){document.getElementById("instructionsModal").classList.remove("open")}
+function resetGame(){if(confirm("هل تريد إعادة اللعبة ومسح النقاط والشارات المحفوظة على هذا الجهاز؟")){localStorage.removeItem("pharaohsHeroSave");state.name="";state.score=0;state.completed=[];state.badges=[];state.answered=[];state.outcomes={};state.levelBaseScores={};state.levelScoreTotals={};state.orderDone=false;state.levelStartScore=0;state.soundEnabled=true;updateAudioButton();document.getElementById("playerName").value="";document.getElementById("mainNav").style.display="none";show("welcome");window.scrollTo({top:0,behavior:"smooth"})}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+load();document.getElementById("playerName").value=state.name||"";updateStats();if(state.name){show("home");document.getElementById("mainNav").style.display="flex"}else{show("welcome");document.getElementById("mainNav").style.display="none"}
+document.getElementById("instructionsModal").addEventListener("click",e=>{if(e.target.id==="instructionsModal")closeInstructions()});
+document.getElementById("levelCompleteModal").addEventListener("click",e=>{if(e.target.id==="levelCompleteModal")closeLevelCompleteToMap()});
+document.getElementById("travelModal").addEventListener("click",e=>{if(e.target.id==="travelModal")document.getElementById("travelModal").classList.remove("open")});
+updateAudioButton();document.getElementById("helperBubble").textContent=state.name?`أهلًا بعودتك يا ${state.name}! أنا إيمحوتب.`:"أهلًا يا بطل! أنا إيمحوتب، وسأرافقك من البداية حتى التتويج.";
+</script>
+</body>
+</html>
